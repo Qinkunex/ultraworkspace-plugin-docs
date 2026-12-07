@@ -1,0 +1,124 @@
+{
+  "id": "com.sanytron.uws.plguindemo",
+  "name": "@string/plugin_name",
+  "version": "1.1.0",
+  "versionCode": 110,
+  "author": "Sanytron Team",
+  "icon": "plugin_icon.png",
+  "description": "@string/plugin_desc",
+
+  "sdkVersion": "1.0",
+
+  "isolation": "thread",
+
+  "config": { "web": true },
+
+  "actions": [
+
+    {
+      "id": "ping",
+      "name": "@string/action_ping",
+      "description": "@string/action_ping_desc",
+      "internal": true
+    },
+
+    {
+      "id": "timer.apply",
+      "name": "@string/action_timer_apply",
+      "description": "@string/action_timer_apply_desc",
+      "internal": true,
+      "args": {
+        "focusMinutes": { "type": "int", "label": "Focus (min)", "default": 25, "min": 1, "max": 180 },
+        "breakMinutes": { "type": "int", "label": "Break (min)", "default": 5, "min": 1, "max": 60 },
+        "rounds": { "type": "int", "label": "Rounds", "default": 4, "min": 1, "max": 20 }
+      }
+    },
+
+    {
+      "id": "timer.stats",
+      "name": "@string/action_timer_stats",
+      "description": "@string/action_timer_stats_desc",
+      "internal": true
+    },
+
+    {
+      "id": "timer.toggle",
+      "name": "Timer: start / pause",
+      "description": "focus_timer card primary button event (A2UI_ACTION)",
+      "internal": true,
+      "args": {
+        "instanceId": { "type": "string", "label": "Card Instance", "required": true },
+        "layoutId": { "type": "string", "label": "Layout Id", "required": false },
+        "action": { "type": "string", "label": "Action", "required": false },
+        "time": { "type": "string", "label": "Time", "required": false },
+        "status": { "type": "string", "label": "Status", "required": false }
+      }
+    },
+    {
+      "id": "timer.reset",
+      "name": "Timer: reset",
+      "description": "focus_timer card reset button event (A2UI_ACTION)",
+      "internal": true,
+      "args": {
+        "instanceId": { "type": "string", "label": "Card Instance", "required": true },
+        "layoutId": { "type": "string", "label": "Layout Id", "required": false },
+        "action": { "type": "string", "label": "Action", "required": false },
+        "time": { "type": "string", "label": "Time", "required": false },
+        "status": { "type": "string", "label": "Status", "required": false }
+      }
+    },
+
+    {
+      "id": "browser.open_category",
+      "name": "Browser: open category",
+      "description": "browser card category tile event (A2UI_ACTION)",
+      "internal": true,
+      "args": {
+        "instanceId": { "type": "string", "label": "Card Instance", "required": true },
+        "layoutId": { "type": "string", "label": "Layout Id", "required": false },
+        "category": { "type": "string", "label": "Category Key", "required": true }
+      }
+    },
+    {
+      "id": "browser.open_url",
+      "name": "Browser: open web page",
+      "description": "Opens the given url in the PC default browser. Usable from scenes; the browser card tiles call it with their own url.",
+      "args": {
+        "url": { "type": "string", "label": "Target Url", "required": true }
+      }
+    },
+    {
+      "id": "browser.home",
+      "name": "Browser: back to categories",
+      "description": "browser card back button event (A2UI_ACTION)",
+      "internal": true,
+      "args": {
+        "instanceId": { "type": "string", "label": "Card Instance", "required": true },
+        "layoutId": { "type": "string", "label": "Layout Id", "required": false }
+      }
+    }
+  ],
+
+  "cards": [
+    {
+      "id": "focus_timer",
+      "name": "@string/card_focus_timer",
+      "singleton": true,
+      "width": 260,
+      "layout": "@cardlayout/focus_timer",
+      "args": {
+        "title": { "type": "string", "label": "Title", "default": "Focus Timer" },
+        "focusMinutes": { "type": "int", "label": "Focus (min)", "default": 25, "min": 1, "max": 180 },
+        "breakMinutes": { "type": "int", "label": "Break (min)", "default": 5, "min": 1, "max": 60 },
+        "rounds": { "type": "int", "label": "Rounds", "default": 4, "min": 1, "max": 20 }
+      }
+    },
+    {
+      "id": "browser",
+      "name": "@string/card_browser",
+      "singleton": true,
+      "width": 320,
+      "layout": "@cardlayout/browser_home"
+    }
+  ]
+}

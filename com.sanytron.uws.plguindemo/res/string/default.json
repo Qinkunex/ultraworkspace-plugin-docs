@@ -1,0 +1,15 @@
+{
+  "plugin_name": "Demo Suite",
+  "plugin_desc": "Official demo plugin: focus timer and browser links modules showcasing cards, runtime layouts, web panel and app messaging.",
+
+  "card_focus_timer": "Focus Timer",
+  "card_browser": "Browser Links",
+
+  "action_ping": "Ping",
+  "action_ping_desc": "Basic connectivity test, returns a greeting payload.",
+
+  "action_timer_apply": "Apply Timer Defaults",
+  "action_timer_apply_desc": "Set the global focus timer defaults (focus/break minutes and rounds).",
+  "action_timer_stats": "Timer Stats",
+  "action_timer_stats_desc": "Return today's focus statistics and recent session history."
+}

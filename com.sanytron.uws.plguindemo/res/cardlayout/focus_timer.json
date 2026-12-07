@@ -1,0 +1,152 @@
+{
+  "layoutId": "com.sanytron.uws.plguindemo.focus_timer.v1",
+  "components": [
+    {
+      "id": "root",
+      "component": "Card",
+      "child": "content",
+      "style": {
+        "background": {
+          "gradientColors": ["#FF1D2B53", "#FF141821"],
+          "gradientOrientation": "TOP_BOTTOM",
+          "cornerRadius": 20,
+          "strokeWidth": 1,
+          "strokeColor": "#FF2E3A5C"
+        },
+        "padding": [16, 14, 16, 14],
+        "elevation": 4
+      }
+    },
+    {
+      "id": "content",
+      "component": "Column",
+      "children": ["title", "time", "status", "hr", "actions", "hint"]
+    },
+    {
+      "id": "title",
+      "component": "Text",
+      "text": { "path": "/title" },
+      "style": {
+        "textColor": "#FF9CA3AF",
+        "textSize": 15,
+        "textStyle": "bold",
+        "padding": [0, 0, 0, 6]
+      }
+    },
+    {
+      "id": "time",
+      "component": "Text",
+      "text": { "path": "/time" },
+      "style": {
+        "textColor": "#FFFBBF24",
+        "textSize": 36,
+        "textStyle": "bold",
+        "padding": [0, 0, 0, 2]
+      }
+    },
+    {
+      "id": "status",
+      "component": "Text",
+      "text": { "path": "/status" },
+      "style": {
+        "textColor": "#FFA1A1AA",
+        "textSize": 15
+      }
+    },
+    {
+      "id": "hr",
+      "component": "Divider",
+      "style": {
+        "background": { "color": "#FF2E3A5C" },
+        "padding": [0, 10, 0, 10]
+      }
+    },
+    {
+      "id": "actions",
+      "component": "Row",
+      "justify": "stretch",
+      "children": ["btnPrimary", "btnReset"]
+    },
+    {
+      "id": "btnPrimary",
+      "component": "Button",
+      "variant": "filled",
+      "child": "btnPrimaryText",
+      "action": {
+        "event": {
+          "name": "timer.toggle",
+          "context": {
+            "instanceId": "#/instanceId",
+            "action": "toggle",
+            "time": "#/time",
+            "status": "#/status"
+          }
+        }
+      },
+      "style": {
+        "background": { "color": "#FFF59E0B", "cornerRadius": 12 },
+        "stateStyles": {
+          "pressed": { "color": "#FFD97706", "cornerRadius": 12 }
+        },
+        "padding": [10, 9, 10, 9],
+        "textColor": "#FF141821",
+        "textSize": 16,
+        "textStyle": "bold"
+      }
+    },
+    {
+      "id": "btnPrimaryText",
+      "component": "Text",
+      "text": { "path": "/primaryLabel" }
+    },
+    {
+      "id": "btnReset",
+      "component": "Button",
+      "variant": "bordered",
+      "child": "btnResetText",
+      "action": {
+        "event": {
+          "name": "timer.reset",
+          "context": {
+            "instanceId": "#/instanceId",
+            "action": "reset"
+          }
+        }
+      },
+      "style": {
+        "background": {
+          "color": "#00141821",
+          "cornerRadius": 12,
+          "strokeWidth": 1,
+          "strokeColor": "#FF4B5563"
+        },
+        "stateStyles": {
+          "pressed": {
+            "color": "#26F59E0B",
+            "cornerRadius": 12,
+            "strokeWidth": 1,
+            "strokeColor": "#FFF59E0B"
+          }
+        },
+        "padding": [10, 9, 10, 9],
+        "textColor": "#FFE5E7EB",
+        "textSize": 16
+      }
+    },
+    {
+      "id": "btnResetText",
+      "component": "Text",
+      "text": { "path": "/resetLabel" }
+    },
+    {
+      "id": "hint",
+      "component": "Text",
+      "text": { "path": "/hint" },
+      "style": {
+        "textColor": "#FF6B7280",
+        "textSize": 12,
+        "padding": [0, 8, 0, 0]
+      }
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "layoutId": "com.sanytron.uws.plguindemo.browser_home.v1",
+  "components": [
+    {
+      "id": "root",
+      "component": "Card",
+      "child": "content",
+      "style": {
+        "background": {
+          "gradientColors": ["#FF1E2A52", "#FF121733"],
+          "gradientOrientation": "TOP_BOTTOM",
+          "cornerRadius": 16
+        },
+        "padding": [8, 8, 8, 8]
+      }
+    },
+    {
+      "id": "content",
+      "component": "Column",
+      "children": ["titleRow", "rowTop", "rowBottom"],
+      "style": { "padding": [0, 0, 0, 0] }
+    },
+    { "id": "titleRow", "component": "Row", "justify": "start", "children": ["title"],
+      "style": { "padding": [0, 0, 4, 2] } },
+    { "id": "title", "component": "Text", "text": { "path": "/title" },
+      "style": { "textColor": "#FF9CA3AF", "textSize": 14, "textStyle": "bold" } },
+
+    {
+      "id": "rowTop",
+      "component": "Row",
+      "justify": "stretch",
+      "children": ["btn0", "btn1"]
+    },
+    {
+      "id": "rowBottom",
+      "component": "Row",
+      "justify": "stretch",
+      "children": ["btn2", "btn3"]
+    },
+
+    { "id": "btn0", "component": "Button", "variant": "bordered", "child": "cell0",
+      "action": { "event": { "name": "browser.open_category",
+        "context": { "instanceId": { "path": "/instanceId" }, "category": { "path": "/cats/0/key" } } } },
+      "style": { "background": { "color": "#26FFFFFF", "cornerRadius": 14,
+        "strokeWidth": 1, "strokeColor": "#33FFFFFF" },
+        "stateStyles": { "pressed": { "color": "#4D6C8EFF", "cornerRadius": 14,
+          "strokeWidth": 1, "strokeColor": "#FF6C8EFF" } },
+        "padding": [4, 10, 4, 10] } },
+    { "id": "cell0", "component": "Column", "children": ["iconRow0", "nameRow0"],
+      "style": { "padding": [0, 0, 0, 0] } },
+    { "id": "iconRow0", "component": "Row", "justify": "center", "children": ["icon0"] },
+    { "id": "icon0", "component": "Text", "text": { "path": "/cats/0/icon" },
+      "style": { "textSize": 24 } },
+    { "id": "nameRow0", "component": "Row", "justify": "center", "children": ["name0"] },
+    { "id": "name0", "component": "Text", "text": { "path": "/cats/0/name" },
+      "style": { "textColor": "#FFE5E7EB", "textSize": 11, "padding": [2, 0, 0, 0] } },
+
+    { "id": "btn1", "component": "Button", "variant": "bordered", "child": "cell1",
+      "action": { "event": { "name": "browser.open_category",
+        "context": { "instanceId": { "path": "/instanceId" }, "category": { "path": "/cats/1/key" } } } },
+      "style": { "background": { "color": "#26FFFFFF", "cornerRadius": 14,
+        "strokeWidth": 1, "strokeColor": "#33FFFFFF" },
+        "stateStyles": { "pressed": { "color": "#4D6C8EFF", "cornerRadius": 14,
+          "strokeWidth": 1, "strokeColor": "#FF6C8EFF" } },
+        "padding": [4, 10, 4, 10] } },
+    { "id": "cell1", "component": "Column", "children": ["iconRow1", "nameRow1"],
+      "style": { "padding": [0, 0, 0, 0] } },
+    { "id": "iconRow1", "component": "Row", "justify": "center", "children": ["icon1"] },
+    { "id": "icon1", "component": "Text", "text": { "path": "/cats/1/icon" },
+      "style": { "textSize": 24 } },
+    { "id": "nameRow1", "component": "Row", "justify": "center", "children": ["name1"] },
+    { "id": "name1", "component": "Text", "text": { "path": "/cats/1/name" },
+      "style": { "textColor": "#FFE5E7EB", "textSize": 11, "padding": [2, 0, 0, 0] } },
+
+    { "id": "btn2", "component": "Button", "variant": "bordered", "child": "cell2",
+      "action": { "event": { "name": "browser.open_category",
+        "context": { "instanceId": { "path": "/instanceId" }, "category": { "path": "/cats/2/key" } } } },
+      "style": { "background": { "color": "#26FFFFFF", "cornerRadius": 14,
+        "strokeWidth": 1, "strokeColor": "#33FFFFFF" },
+        "stateStyles": { "pressed": { "color": "#4D6C8EFF", "cornerRadius": 14,
+          "strokeWidth": 1, "strokeColor": "#FF6C8EFF" } },
+        "padding": [4, 10, 4, 10] } },
+    { "id": "cell2", "component": "Column", "children": ["iconRow2", "nameRow2"],
+      "style": { "padding": [0, 0, 0, 0] } },
+    { "id": "iconRow2", "component": "Row", "justify": "center", "children": ["icon2"] },
+    { "id": "icon2", "component": "Text", "text": { "path": "/cats/2/icon" },
+      "style": { "textSize": 24 } },
+    { "id": "nameRow2", "component": "Row", "justify": "center", "children": ["name2"] },
+    { "id": "name2", "component": "Text", "text": { "path": "/cats/2/name" },
+      "style": { "textColor": "#FFE5E7EB", "textSize": 11, "padding": [2, 0, 0, 0] } },
+
+    { "id": "btn3", "component": "Button", "variant": "bordered", "child": "cell3",
+      "action": { "event": { "name": "browser.open_category",
+        "context": { "instanceId": { "path": "/instanceId" }, "category": { "path": "/cats/3/key" } } } },
+      "style": { "background": { "color": "#26FFFFFF", "cornerRadius": 14,
+        "strokeWidth": 1, "strokeColor": "#33FFFFFF" },
+        "stateStyles": { "pressed": { "color": "#4D6C8EFF", "cornerRadius": 14,
+          "strokeWidth": 1, "strokeColor": "#FF6C8EFF" } },
+        "padding": [4, 10, 4, 10] } },
+    { "id": "cell3", "component": "Column", "children": ["iconRow3", "nameRow3"],
+      "style": { "padding": [0, 0, 0, 0] } },
+    { "id": "iconRow3", "component": "Row", "justify": "center", "children": ["icon3"] },
+    { "id": "icon3", "component": "Text", "text": { "path": "/cats/3/icon" },
+      "style": { "textSize": 24 } },
+    { "id": "nameRow3", "component": "Row", "justify": "center", "children": ["name3"] },
+    { "id": "name3", "component": "Text", "text": { "path": "/cats/3/name" },
+      "style": { "textColor": "#FFE5E7EB", "textSize": 11, "padding": [2, 0, 0, 0] } }
+  ]
+}

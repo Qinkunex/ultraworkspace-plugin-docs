@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UWS Demo Suite</title>
+<style>
+  :root {
+    --bg: #141821; --panel: #1d2b53; --card: #1a2030;
+    --border: #2e3a5c; --text: #e5e7eb; --muted: #9ca3af;
+    --accent: #f59e0b; --green: #34d399; --purple: #c084fc; --red: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.5 "Segoe UI", system-ui, sans-serif;
+  }
+  header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 24px; background: var(--panel);
+    border-bottom: 1px solid var(--border);
+  }
+  header h1 { font-size: 18px; margin: 0; }
+  #conn { font-size: 12px; color: var(--muted); }
+  #conn .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+  #conn.on .dot { background: var(--green); }
+  #conn.off .dot { background: var(--red); }
+  nav { display: flex; gap: 4px; margin-left: auto; }
+  nav button {
+    background: transparent; color: var(--muted); border: 1px solid transparent;
+    padding: 6px 16px; border-radius: 8px; cursor: pointer; font-size: 14px;
+  }
+  nav button.active { background: var(--bg); color: var(--accent); border-color: var(--border); }
+  main { padding: 20px 24px; max-width: 980px; margin: 0 auto; }
+  section { display: none; }
+  section.active { display: block; }
+  h2 { font-size: 15px; color: var(--accent); margin: 18px 0 8px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px; margin-bottom: 16px;
+  }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  label { color: var(--muted); font-size: 13px; }
+  input, select {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 8px; font-size: 13px;
+  }
+  button.act {
+    background: var(--accent); color: #141821; border: 0; border-radius: 8px;
+    padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  button.act.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  button.act.danger { background: transparent; color: var(--red); border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+  .pill {
+    display: inline-block; padding: 1px 8px; border-radius: 999px;
+    font-size: 12px; background: var(--panel); border: 1px solid var(--border);
+  }
+  .pill.green { color: var(--green); }
+  .pill.amber { color: var(--accent); }
+  #msg { color: var(--muted); font-size: 12px; min-height: 16px; margin-top: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>UWS Demo Suite</h1>
+  <span id="conn" class="off"><span class="dot"></span>connecting...</span>
+  <nav>
+    <button data-tab="timer" class="active">Timer</button>
+    <button data-tab="app">App Link</button>
+  </nav>
+</header>
+<main>
+  <div id="msg"></div>
+
+  <!-- ================= Timer ================= -->
+  <section id="tab-timer" class="active">
+    <h2>Global Defaults</h2>
+    <div class="card">
+      <div class="row">
+        <label>Focus (min) <input id="tFocus" type="number" min="1" max="180" style="width:70px"></label>
+        <label>Break (min) <input id="tBreak" type="number" min="1" max="60" style="width:70px"></label>
+        <label>Rounds <input id="tRounds" type="number" min="1" max="20" style="width:60px"></label>
+        <button class="act" onclick="applyDefaults()">Apply</button>
+        <span style="color:var(--muted);font-size:12px">
+          Applies to running timer cards; new cards use their own args.
+        </span>
+      </div>
+    </div>
+
+    <h2>Live Status</h2>
+    <div class="card" id="tLive">
+      <span style="color:var(--muted)">No focus_timer card deployed yet.</span>
+    </div>
+
+    <div class="row">
+      <button class="act" onclick="control('start')">Start</button>
+      <button class="act ghost" onclick="control('pause')">Pause</button>
+      <button class="act ghost" onclick="control('resume')">Resume</button>
+      <button class="act danger" onclick="control('reset')">Reset</button>
+    </div>
+
+    <h2>Today's History</h2>
+    <div class="card">
+      <table id="tHistory">
+        <thead><tr><th>Time</th><th>Kind</th><th>Minutes</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= App Link ================= -->
+  <section id="tab-app">
+    <h2>Send Message to an Android App Plugin</h2>
+    <div class="card">
+      <p style="color:var(--muted);font-size:12px;margin:0 0 10px">
+        Demonstrates ctx.send_app_message(). The receiving app plugin gets
+        the message in its own message callback; the timer module also
+        accepts {"type":"timer","command":"..."} back into this plugin.
+      </p>
+      <div class="row">
+        <input id="aPkg" placeholder="com.example.app" style="width:240px">
+        <input id="aMsg" placeholder='{"type":"timer","command":"status"}' style="width:300px">
+        <button class="act" onclick="sendApp()">Send</button>
+        <label style="margin-left:auto">
+          <input id="aNotify" type="checkbox" style="vertical-align:middle">
+          Notify this app on focus session complete
+        </label>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const token = new URLSearchParams(location.search).get("token") || "";
+const api = (path, opt = {}) => fetch(path + (path.includes("?") ? "&" : "?") + "token=" + token, {
+  headers: { "Content-Type": "application/json" }, ...opt
+});
+
+let state = null;
+
+function say(text) { document.getElementById("msg").textContent = text; }
+
+async function refresh() {
+  try {
+    const r = await api("/api/state");
+    state = await r.json();
+    document.getElementById("conn").className = "on";
+    document.getElementById("conn").lastChild.textContent = "connected";
+  } catch (e) {
+    document.getElementById("conn").className = "off";
+    document.getElementById("conn").lastChild.textContent = "disconnected";
+    return;
+  }
+  renderTimer(); renderNotify();
+}
+
+function post(path, data) {
+  return api(path, { method: "POST", body: JSON.stringify(data) })
+    .then(r => r.json()).then(j => { if (!j.ok) say(j.msg || "error"); else say(""); return j; })
+    .catch(e => say(String(e)));
+}
+
+/* ---- Timer ---- */
+function renderTimer() {
+  const d = state.timer.defaults;
+  document.getElementById("tFocus").value = d.focusMinutes;
+  document.getElementById("tBreak").value = d.breakMinutes;
+  document.getElementById("tRounds").value = d.rounds;
+
+  const cards = state.timer.cards;
+  const live = document.getElementById("tLive");
+  if (!cards.length) {
+    live.innerHTML = '<span style="color:var(--muted)">No focus_timer card deployed yet.</span>';
+  } else {
+    live.innerHTML = cards.map(c => {
+      const mm = String(Math.floor(c.remainingSec / 60)).padStart(2, "0");
+      const ss = String(c.remainingSec % 60).padStart(2, "0");
+      const st = c.running ? "running" : "paused";
+      return `<b style="font-size:22px;color:var(--accent)">${mm}:${ss}</b>
+        <span class="pill ${c.running ? "green" : "amber"}">${c.phase} · ${st}</span>
+        <span style="color:var(--muted)">round ${c.roundDone}/${c.rounds}</span>`;
+    }).join("<br>");
+  }
+
+  const tb = document.querySelector("#tHistory tbody");
+  tb.innerHTML = state.timer.history.map(h =>
+    `<tr><td>${h.time}</td><td>${h.kind}</td><td>${h.minutes}</td></tr>`).join("");
+}
+
+function applyDefaults() {
+  post("/api/timer/defaults", {
+    focusMinutes: +document.getElementById("tFocus").value,
+    breakMinutes: +document.getElementById("tBreak").value,
+    rounds: +document.getElementById("tRounds").value,
+  });
+}
+function control(cmd) { post("/api/timer/control", { command: cmd }); }
+
+/* ---- App link ---- */
+function renderNotify() {
+  document.getElementById("aPkg").value = state.notifyPackage || "";
+}
+function sendApp() {
+  const pkg = document.getElementById("aPkg").value.trim();
+  let msg;
+  try { msg = JSON.parse(document.getElementById("aMsg").value || "null"); }
+  catch (e) { return say("message must be valid JSON"); }
+  post("/api/app/message", { packageName: pkg, message: msg })
+    .then(j => { if (j.ok) say("sent: " + JSON.stringify(j.result)); });
+}
+function saveNotify() {
+  post("/api/timer/notify", { package: document.getElementById("aPkg").value.trim() });
+}
+document.getElementById("aPkg").addEventListener("change", saveNotify);
+
+/* ---- tabs ---- */
+document.querySelectorAll("nav button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+refresh();
+setInterval(refresh, 2000);
+</script>
+</body>
+</html>
